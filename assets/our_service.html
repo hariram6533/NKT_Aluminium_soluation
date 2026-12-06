@@ -1,0 +1,1726 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Our Services | NKT Aluminium Soluation — Aluminium, Steel, Glass &amp; Interior Craft</title>
+
+    <!-- Google Fonts: Cormorant Garamond & Plus Jakarta Sans -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,400&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <style>
+        /* ==================== DESIGN TOKENS & COLOR PALETTE ==================== */
+        :root {
+            --bg-alabaster: #F9F8F6;
+            --bg-surface: #FFFFFF;
+            --bg-stone-soft: #EFECE6;
+            --obsidian: #141414;
+            --obsidian-mid: #1E1E1E;
+            --slate-text: #52525B;
+            --champagne: #B89B72;
+            --champagne-light: #D4BC96;
+            --border-stone: #E5E2DC;
+            --font-serif: 'Cormorant Garamond', Georgia, serif;
+            --font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+            --ease-out-expo: cubic-bezier(0.22, 1, 0.36, 1);
+        }
+
+        /* ==================== RESET & BASE ==================== */
+        *, *::before, *::after {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: var(--font-sans);
+            background-color: var(--bg-alabaster);
+            color: var(--obsidian);
+            line-height: 1.65;
+            overflow-x: hidden;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        img {
+            display: block;
+            max-width: 100%;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        button {
+            font-family: inherit;
+            cursor: pointer;
+            border: none;
+            background: none;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 0 1.25rem;
+        }
+
+        @media (min-width: 768px) {
+            .container {
+                padding: 0 2rem;
+            }
+        }
+
+        /* ==================== STICKY RESPONSIVE HEADER ==================== */
+        .navbar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 1000;
+            height: 78px;
+            display: flex;
+            align-items: center;
+            background: rgba(20, 20, 20, 0.94);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.09);
+            transition: height 0.3s ease, box-shadow 0.3s ease, background-color 0.3s ease;
+        }
+
+        .navbar.scrolled {
+            height: 70px;
+            background: rgba(20, 20, 20, 0.98);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.25);
+        }
+
+        .nav-inner {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            width: 100%;
+        }
+
+        .brand-logo {
+            display: flex;
+            align-items: center;
+            gap: 0.85rem;
+            color: #FFFFFF;
+        }
+
+        .brand-icon {
+            width: 42px;
+            height: 42px;
+            border-radius: 8px;
+            background: linear-gradient(135deg, var(--champagne) 0%, #8C714B 100%);
+            color: var(--obsidian);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 4px 14px rgba(184, 155, 114, 0.32);
+            transition: transform 0.35s var(--ease-out-expo);
+        }
+
+        .brand-logo:hover .brand-icon {
+            transform: rotate(-4deg) scale(1.05);
+        }
+
+        .brand-text-wrap {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .brand-title {
+            font-family: var(--font-serif);
+            font-size: 1.35rem;
+            font-weight: 700;
+            letter-spacing: 0.03em;
+            line-height: 1.1;
+            color: #FFFFFF;
+        }
+
+        .brand-subtitle {
+            font-size: 0.64rem;
+            text-transform: uppercase;
+            letter-spacing: 0.22em;
+            color: var(--champagne-light);
+            margin-top: 2px;
+        }
+
+        .nav-links {
+            display: none;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        @media (min-width: 900px) {
+            .nav-links {
+                display: flex;
+            }
+        }
+
+        .nav-btn {
+            position: relative;
+            padding: 0.6rem 1.15rem;
+            font-size: 0.8rem;
+            font-weight: 500;
+            text-transform: uppercase;
+            letter-spacing: 0.14em;
+            color: rgba(255, 255, 255, 0.82);
+            border-radius: 6px;
+            transition: color 0.25s ease, background-color 0.25s ease;
+        }
+
+        .nav-btn::after {
+            content: '';
+            position: absolute;
+            bottom: 6px;
+            left: 1.15rem;
+            right: 1.15rem;
+            height: 2px;
+            background-color: var(--champagne);
+            transform: scaleX(0);
+            transform-origin: right;
+            transition: transform 0.3s var(--ease-out-expo);
+        }
+
+        .nav-btn:hover,
+        .nav-btn.active {
+            color: #FFFFFF;
+            background-color: rgba(255, 255, 255, 0.06);
+        }
+
+        .nav-btn:hover::after,
+        .nav-btn.active::after {
+            transform: scaleX(1);
+            transform-origin: left;
+        }
+
+        .nav-btn-cta {
+            margin-left: 0.5rem;
+            background-color: var(--champagne);
+            color: var(--obsidian) !important;
+            font-weight: 600;
+            border-radius: 6px;
+            padding: 0.65rem 1.25rem;
+            transition: background-color 0.25s ease, transform 0.2s ease;
+        }
+
+        .nav-btn-cta::after {
+            display: none;
+        }
+
+        .nav-btn-cta:hover {
+            background-color: var(--champagne-light);
+            transform: translateY(-1px);
+        }
+
+        .mobile-toggle {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 44px;
+            height: 44px;
+            border-radius: 8px;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            color: #FFFFFF;
+            background: rgba(255, 255, 255, 0.05);
+        }
+
+        @media (min-width: 900px) {
+            .mobile-toggle {
+                display: none;
+            }
+        }
+
+        .mobile-drawer {
+            position: fixed;
+            top: 78px;
+            left: 0;
+            right: 0;
+            background: var(--obsidian);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+            padding: 1.25rem 1.5rem 1.5rem;
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
+            transform: translateY(-120%);
+            opacity: 0;
+            pointer-events: none;
+            transition: transform 0.38s var(--ease-out-expo), opacity 0.28s ease;
+            z-index: 999;
+        }
+
+        .mobile-drawer.open {
+            transform: translateY(0);
+            opacity: 1;
+            pointer-events: auto;
+        }
+
+        .mobile-drawer .nav-btn {
+            display: block;
+            width: 100%;
+            text-align: left;
+            padding: 0.85rem 1rem;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+        }
+
+        /* ==================== SERVICES CAROUSEL SLIDER WITH GRADIENT OVERLAY ==================== */
+        .services-hero-carousel {
+            position: relative;
+            margin-top: 78px;
+            width: 100%;
+            height: 82vh;
+            min-height: 540px;
+            max-height: 760px;
+            background-color: var(--obsidian);
+            overflow: hidden;
+        }
+
+        .hero-slides-container {
+            position: relative;
+            width: 100%;
+            height: 100%;
+        }
+
+        .hero-slide {
+            position: absolute;
+            inset: 0;
+            opacity: 0;
+            visibility: hidden;
+            transition: opacity 0.85s ease, visibility 0.85s ease;
+            display: flex;
+            align-items: center;
+        }
+
+        .hero-slide.active {
+            opacity: 1;
+            visibility: visible;
+            z-index: 2;
+        }
+
+        .hero-slide-img {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transform: scale(1);
+            transition: transform 7s ease-out;
+        }
+
+        .hero-slide.active .hero-slide-img {
+            transform: scale(1.07);
+        }
+
+        /* Rich Multi-Directional Dark & Warm Champagne Gradient Overlay */
+        .hero-gradient-overlay {
+            position: absolute;
+            inset: 0;
+            background:
+                linear-gradient(100deg, rgba(20, 20, 20, 0.92) 0%, rgba(20, 20, 20, 0.72) 48%, rgba(20, 20, 20, 0.28) 100%),
+                linear-gradient(to top, rgba(20, 20, 20, 0.86) 0%, transparent 45%);
+        }
+
+        .hero-slide-content {
+            position: relative;
+            z-index: 5;
+            max-width: 720px;
+            color: #FFFFFF;
+        }
+
+        .hero-pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 0.42rem 0.95rem;
+            border-radius: 999px;
+            background: rgba(184, 155, 114, 0.18);
+            border: 1px solid rgba(184, 155, 114, 0.5);
+            color: var(--champagne-light);
+            font-size: 0.72rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.2em;
+            margin-bottom: 1.15rem;
+            opacity: 0;
+            transform: translateY(18px);
+            transition: opacity 0.55s ease 0.15s, transform 0.55s var(--ease-out-expo) 0.15s;
+        }
+
+        .hero-slide-heading {
+            font-family: var(--font-serif);
+            font-size: clamp(2.3rem, 5vw, 4.25rem);
+            font-weight: 600;
+            line-height: 1.08;
+            letter-spacing: -0.01em;
+            margin-bottom: 1rem;
+            opacity: 0;
+            transform: translateY(24px);
+            transition: opacity 0.65s ease 0.3s, transform 0.65s var(--ease-out-expo) 0.3s;
+        }
+
+        .hero-slide-desc {
+            font-size: clamp(0.95rem, 1.4vw, 1.1rem);
+            color: rgba(255, 255, 255, 0.85);
+            font-weight: 300;
+            max-width: 590px;
+            margin-bottom: 1.9rem;
+            opacity: 0;
+            transform: translateY(24px);
+            transition: opacity 0.65s ease 0.45s, transform 0.65s var(--ease-out-expo) 0.45s;
+        }
+
+        .hero-slide-actions {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.95rem;
+            opacity: 0;
+            transform: translateY(20px);
+            transition: opacity 0.65s ease 0.6s, transform 0.65s var(--ease-out-expo) 0.6s;
+        }
+
+        .hero-slide.active .hero-pill,
+        .hero-slide.active .hero-slide-heading,
+        .hero-slide.active .hero-slide-desc,
+        .hero-slide.active .hero-slide-actions {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .btn-champagne {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.55rem;
+            background-color: var(--champagne);
+            color: var(--obsidian);
+            font-size: 0.78rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.16em;
+            padding: 0.92rem 1.65rem;
+            border-radius: 6px;
+            transition: background-color 0.25s ease, transform 0.25s ease, box-shadow 0.25s ease;
+        }
+
+        .btn-champagne:hover {
+            background-color: var(--champagne-light);
+            transform: translateY(-2px);
+            box-shadow: 0 10px 24px rgba(184, 155, 114, 0.32);
+        }
+
+        .btn-glass-outline {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.55rem;
+            background: rgba(255, 255, 255, 0.08);
+            backdrop-filter: blur(8px);
+            border: 1px solid rgba(255, 255, 255, 0.36);
+            color: #FFFFFF;
+            font-size: 0.78rem;
+            font-weight: 500;
+            text-transform: uppercase;
+            letter-spacing: 0.16em;
+            padding: 0.92rem 1.65rem;
+            border-radius: 6px;
+            transition: background-color 0.25s ease, border-color 0.25s ease;
+        }
+
+        .btn-glass-outline:hover {
+            background: rgba(255, 255, 255, 0.18);
+            border-color: #FFFFFF;
+        }
+
+        /* Carousel Controls */
+        .hero-carousel-controls {
+            position: absolute;
+            bottom: 2rem;
+            left: 0;
+            right: 0;
+            z-index: 10;
+        }
+
+        .hero-controls-row {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 1rem;
+        }
+
+        .hero-dots {
+            display: flex;
+            align-items: center;
+            gap: 0.6rem;
+        }
+
+        .hero-dot {
+            width: 30px;
+            height: 4px;
+            border-radius: 2px;
+            background: rgba(255, 255, 255, 0.32);
+            transition: width 0.35s ease, background-color 0.35s ease;
+        }
+
+        .hero-dot.active {
+            width: 52px;
+            background: var(--champagne);
+        }
+
+        .hero-arrows {
+            display: flex;
+            align-items: center;
+            gap: 0.7rem;
+        }
+
+        .hero-arrow-btn {
+            width: 44px;
+            height: 44px;
+            border-radius: 50%;
+            border: 1px solid rgba(255, 255, 255, 0.28);
+            background: rgba(20, 20, 20, 0.62);
+            backdrop-filter: blur(8px);
+            color: #FFFFFF;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.25s ease;
+        }
+
+        .hero-arrow-btn:hover {
+            background: var(--champagne);
+            border-color: var(--champagne);
+            color: var(--obsidian);
+            transform: scale(1.06);
+        }
+
+        /* ==================== SECTION HEADERS & SCROLL REVEAL ==================== */
+        .section-space {
+            padding: 5.25rem 0;
+        }
+
+        @media (min-width: 992px) {
+            .section-space {
+                padding: 6.5rem 0;
+            }
+        }
+
+        .section-intro {
+            text-align: center;
+            max-width: 700px;
+            margin: 0 auto 3.5rem;
+        }
+
+        .eyebrow-tag {
+            display: inline-block;
+            font-size: 0.72rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.22em;
+            color: var(--champagne);
+            margin-bottom: 0.65rem;
+        }
+
+        .section-heading {
+            font-family: var(--font-serif);
+            font-size: clamp(2.1rem, 4.2vw, 3.35rem);
+            font-weight: 600;
+            color: var(--obsidian);
+            line-height: 1.12;
+            margin-bottom: 0.85rem;
+        }
+
+        .section-lead {
+            color: var(--slate-text);
+            font-size: 0.98rem;
+        }
+
+        .reveal-item {
+            opacity: 0;
+            transform: translateY(28px);
+            transition: opacity 0.7s ease, transform 0.7s var(--ease-out-expo);
+        }
+
+        .reveal-item.is-visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* ==================== 7 CORE SERVICES GRID ==================== */
+        .seven-services-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 1.85rem;
+        }
+
+        @media (min-width: 640px) {
+            .seven-services-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (min-width: 1120px) {
+            .seven-services-grid {
+                grid-template-columns: repeat(3, 1fr);
+            }
+        }
+
+        .service-detail-card {
+            background: var(--bg-surface);
+            border: 1px solid var(--border-stone);
+            border-radius: 14px;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            box-shadow: 0 8px 26px rgba(20, 20, 20, 0.04);
+            transition: transform 0.4s var(--ease-out-expo), box-shadow 0.4s ease, border-color 0.3s ease;
+        }
+
+        .service-detail-card:hover {
+            transform: translateY(-7px);
+            box-shadow: 0 22px 44px rgba(20, 20, 20, 0.11);
+            border-color: var(--champagne);
+        }
+
+        .service-card-media {
+            position: relative;
+            aspect-ratio: 16 / 10;
+            background: var(--obsidian-mid);
+            overflow: hidden;
+        }
+
+        .service-card-media img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.65s var(--ease-out-expo);
+        }
+
+        .service-detail-card:hover .service-card-media img {
+            transform: scale(1.07);
+        }
+
+        .service-index-badge {
+            position: absolute;
+            top: 0.9rem;
+            left: 0.9rem;
+            background: rgba(20, 20, 20, 0.88);
+            backdrop-filter: blur(6px);
+            color: var(--champagne-light);
+            font-size: 0.7rem;
+            font-weight: 700;
+            letter-spacing: 0.16em;
+            text-transform: uppercase;
+            padding: 0.32rem 0.72rem;
+            border-radius: 6px;
+            border: 1px solid rgba(184, 155, 114, 0.35);
+        }
+
+        .service-card-body {
+            padding: 1.5rem 1.5rem 1.4rem;
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .service-card-title {
+            font-family: var(--font-serif);
+            font-size: 1.65rem;
+            font-weight: 600;
+            color: var(--obsidian);
+            line-height: 1.2;
+            margin-bottom: 0.55rem;
+        }
+
+        .service-card-desc {
+            font-size: 0.88rem;
+            color: var(--slate-text);
+            margin-bottom: 1.1rem;
+            line-height: 1.6;
+        }
+
+        .service-specs-list {
+            list-style: none;
+            padding-top: 0.9rem;
+            margin-bottom: 1.35rem;
+            border-top: 1px solid var(--border-stone);
+            display: flex;
+            flex-direction: column;
+            gap: 0.42rem;
+            font-size: 0.8rem;
+            color: var(--obsidian);
+        }
+
+        .service-specs-list li {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .service-specs-list li::before {
+            content: '';
+            width: 6px;
+            height: 6px;
+            border-radius: 50%;
+            background: var(--champagne);
+            flex-shrink: 0;
+        }
+
+        .service-card-actions {
+            margin-top: auto;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 0.65rem;
+        }
+
+        .card-btn-gallery {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.4rem;
+            padding: 0.72rem 0.85rem;
+            border-radius: 7px;
+            font-size: 0.73rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.12em;
+            border: 1px solid var(--border-stone);
+            background: var(--bg-alabaster);
+            color: var(--obsidian);
+            transition: all 0.25s ease;
+        }
+
+        .card-btn-gallery:hover {
+            border-color: var(--obsidian);
+            background: var(--obsidian);
+            color: #FFFFFF;
+        }
+
+        .card-btn-quote {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.4rem;
+            padding: 0.72rem 0.85rem;
+            border-radius: 7px;
+            font-size: 0.73rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.12em;
+            background: var(--champagne);
+            color: var(--obsidian);
+            transition: all 0.25s ease;
+        }
+
+        .card-btn-quote:hover {
+            background: var(--champagne-light);
+            transform: translateY(-1px);
+        }
+
+        /* ==================== QUICK QUERY STRIP ==================== */
+        .quick-query-banner {
+            background: var(--bg-stone-soft);
+            border-top: 1px solid var(--border-stone);
+            border-bottom: 1px solid var(--border-stone);
+            padding: 4rem 0;
+        }
+
+        .query-banner-box {
+            background: var(--obsidian);
+            color: #FFFFFF;
+            border-radius: 16px;
+            padding: 2.5rem 2rem;
+            display: flex;
+            flex-direction: column;
+            gap: 1.5rem;
+            align-items: flex-start;
+            justify-content: space-between;
+            box-shadow: 0 20px 45px rgba(20, 20, 20, 0.14);
+        }
+
+        @media (min-width: 820px) {
+            .query-banner-box {
+                flex-direction: row;
+                align-items: center;
+                padding: 3rem 3.25rem;
+            }
+        }
+
+        .query-banner-box h3 {
+            font-family: var(--font-serif);
+            font-size: clamp(1.85rem, 3.2vw, 2.55rem);
+            font-weight: 600;
+            line-height: 1.15;
+            margin-bottom: 0.5rem;
+        }
+
+        .query-banner-box p {
+            color: rgba(255, 255, 255, 0.76);
+            font-size: 0.92rem;
+            max-width: 540px;
+        }
+
+        /* ==================== QUERY MODAL ==================== */
+        .query-modal {
+            position: fixed;
+            inset: 0;
+            z-index: 2000;
+            background: rgba(12, 12, 12, 0.85);
+            backdrop-filter: blur(8px);
+            display: none;
+            align-items: center;
+            justify-content: center;
+            padding: 1.25rem;
+        }
+
+        .query-modal.open {
+            display: flex;
+        }
+
+        .query-modal-card {
+            position: relative;
+            width: 100%;
+            max-width: 540px;
+            background: var(--bg-surface);
+            border-radius: 16px;
+            padding: 2rem 1.85rem;
+            box-shadow: 0 28px 65px rgba(0, 0, 0, 0.45);
+            animation: modalPop 0.3s var(--ease-out-expo) forwards;
+        }
+
+        @keyframes modalPop {
+            from { opacity: 0; transform: translateY(16px) scale(0.98); }
+            to { opacity: 1; transform: translateY(0) scale(1); }
+        }
+
+        .modal-close-btn {
+            position: absolute;
+            top: 1.15rem;
+            right: 1.15rem;
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            background: var(--bg-alabaster);
+            border: 1px solid var(--border-stone);
+            color: var(--obsidian);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .modal-close-btn:hover {
+            background: var(--obsidian);
+            color: #FFFFFF;
+        }
+
+        .form-field {
+            margin-bottom: 1.1rem;
+        }
+
+        .form-field label {
+            display: block;
+            font-size: 0.72rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.14em;
+            color: var(--slate-text);
+            margin-bottom: 0.4rem;
+        }
+
+        .form-input {
+            width: 100%;
+            padding: 0.8rem 0.95rem;
+            border-radius: 8px;
+            border: 1px solid var(--border-stone);
+            background: var(--bg-alabaster);
+            color: var(--obsidian);
+            font-family: inherit;
+            font-size: 0.9rem;
+        }
+
+        .form-input:focus {
+            outline: none;
+            border-color: var(--champagne);
+            background: #FFFFFF;
+        }
+
+        .modal-submit-btn {
+            width: 100%;
+            padding: 0.95rem;
+            border-radius: 8px;
+            background: var(--obsidian);
+            color: #FFFFFF;
+            font-size: 0.78rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.16em;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+            transition: background-color 0.25s ease, color 0.25s ease;
+        }
+
+        .modal-submit-btn:hover {
+            background: var(--champagne);
+            color: var(--obsidian);
+        }
+
+        .modal-success-msg {
+            display: none;
+            margin-top: 0.9rem;
+            padding: 0.8rem 0.95rem;
+            border-radius: 8px;
+            background: #ECFDF5;
+            border: 1px solid #A7F3D0;
+            color: #065F46;
+            font-size: 0.84rem;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        /* ==================== FOOTER ==================== */
+        .footer {
+            background-color: #0F0F10;
+            color: rgba(255, 255, 255, 0.72);
+            padding-top: 4.5rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.08);
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 2.5rem;
+            padding-bottom: 3.5rem;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+        }
+
+        @media (min-width: 768px) {
+            .footer-grid {
+                grid-template-columns: 2fr 1fr 1.5fr;
+                gap: 3rem;
+            }
+        }
+
+        .footer-brand p {
+            margin-top: 1rem;
+            font-size: 0.88rem;
+            max-width: 380px;
+            color: rgba(255, 255, 255, 0.65);
+        }
+
+        .footer-heading {
+            font-size: 0.76rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.2em;
+            color: var(--champagne-light);
+            margin-bottom: 1.25rem;
+        }
+
+        .footer-links {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 0.7rem;
+            font-size: 0.88rem;
+        }
+
+        .footer-links a {
+            transition: color 0.25s ease, padding-left 0.25s ease;
+        }
+
+        .footer-links a:hover {
+            color: var(--champagne-light);
+            padding-left: 4px;
+        }
+
+        .footer-location {
+            display: flex;
+            align-items: flex-start;
+            gap: 0.75rem;
+            font-size: 0.9rem;
+            color: #FFFFFF;
+            background: rgba(255, 255, 255, 0.04);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            padding: 1rem 1.15rem;
+            border-radius: 10px;
+        }
+
+        .footer-location i {
+            color: var(--champagne);
+            flex-shrink: 0;
+            margin-top: 2px;
+        }
+
+        .footer-bottom {
+            padding: 1.65rem 0;
+            display: flex;
+            flex-direction: column;
+            gap: 0.75rem;
+            align-items: center;
+            justify-content: space-between;
+            font-size: 0.8rem;
+            color: rgba(255, 255, 255, 0.55);
+            text-align: center;
+        }
+
+        @media (min-width: 768px) {
+            .footer-bottom {
+                flex-direction: row;
+                text-align: left;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- ==================== 1. STICKY RESPONSIVE HEADER ==================== -->
+    <header class="navbar" id="navbar">
+        <div class="container nav-inner">
+            <a href="../index.html" class="brand-logo">
+                <div class="brand-icon">
+                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <rect x="3" y="3" width="18" height="18" rx="2"/>
+                        <line x1="12" y1="3" x2="12" y2="21"/>
+                        <line x1="3" y1="12" x2="21" y2="12"/>
+                    </svg>
+                </div>
+                <div class="brand-text-wrap">
+                    <span class="brand-title">NKT Aluminium Soluation</span>
+                    <span class="brand-subtitle">Architectural Metal &amp; Glass</span>
+                </div>
+            </a>
+
+            <nav class="nav-links" aria-label="Primary Navigation">
+                <a href="../index.html" class="nav-btn">Home</a>
+                <a href="gallery.html" class="nav-btn">Gallery</a>
+                <a href="our_service.html" class="nav-btn active">Our Services</a>
+                <a href="/assets/contact.html" class="nav-btn nav-btn-cta">Contact Us</a>
+            </nav>
+
+            <button class="mobile-toggle" id="mobile-toggle" aria-label="Open Navigation Menu" aria-expanded="false">
+                <i data-lucide="menu" width="22" height="22"></i>
+            </button>
+        </div>
+    </header>
+
+    <!-- Mobile Navigation Drawer -->
+    <nav class="mobile-drawer" id="mobile-drawer" aria-label="Mobile Navigation">
+        <a href="../index.html" class="nav-btn">Home</a>
+        <a href="gallery.html" class="nav-btn">Gallery</a>
+        <a href="our_service.html" class="nav-btn active">Our Services</a>
+        <a href="/assets/contact.html" class="nav-btn" style="color: var(--champagne-light); font-weight: 600;">Contact Us</a>
+    </nav>
+
+    <!-- ==================== 2. SERVICES CAROUSEL SLIDER WITH GRADIENT OVERLAY ==================== -->
+    <section class="services-hero-carousel" id="services-carousel" aria-label="Featured Services Carousel">
+        <div class="hero-slides-container">
+
+            <!-- Slide 1: Aluminium Door & Windows -->
+            <div class="hero-slide active">
+                <img
+                    src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=1600&q=85"
+                    onerror="this.src='https://placehold.co/1600x900/141414/B89B72?text=Aluminium+Door+%26+Windows'"
+                    alt="Modern Aluminium Door and Window Systems"
+                    class="hero-slide-img"
+                >
+                <div class="hero-gradient-overlay"></div>
+                <div class="container">
+                    <div class="hero-slide-content">
+                        <span class="hero-pill">
+                            <i data-lucide="layers" width="14" height="14"></i>
+                            <span>Service Highlight 01</span>
+                        </span>
+                        <h1 class="hero-slide-heading">Precision Aluminium Doors &amp; Windows</h1>
+                        <p class="hero-slide-desc">
+                            Engineered with heavy-duty Domal and slimline profiles for effortless sliding, dust-tight weather seals, and contemporary interior elegance.
+                        </p>
+                        <div class="hero-slide-actions">
+                            <a href="gallery.html" class="btn-champagne">
+                                <span>View Gallery</span>
+                                <i data-lucide="arrow-right" width="16" height="16"></i>
+                            </a>
+                            <button class="btn-glass-outline open-query-btn" data-service="Aluminium Door & Windows">
+                                <i data-lucide="message-square-plus" width="16" height="16"></i>
+                                <span>Send Query</span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Slide 2: Steel Railing & Grill -->
+            <div class="hero-slide">
+                <img
+                    src="https://images.unsplash.com/photo-1600566753190-17f0baa2a6c3?auto=format&fit=crop&w=1600&q=85"
+                    onerror="this.src='https://placehold.co/1600x900/141414/B89B72?text=Steel+Railing+%26+Grill'"
+                    alt="Stainless Steel Railing and Architectural Grill"
+                    class="hero-slide-img"
+                >
+                <div class="hero-gradient-overlay"></div>
+                <div class="container">
+                    <div class="hero-slide-content">
+                        <span class="hero-pill">
+                            <i data-lucide="shield" width="14" height="14"></i>
+                            <span>Service Highlight 02</span>
+                        </span>
+                        <h2 class="hero-slide-heading">Architectural Steel Railings &amp; Grills</h2>
+                        <p class="hero-slide-desc">
+                            Clean argon-welded stainless steel staircase railings, terrace balustrades, and modern security window grills built for safety and refined aesthetics.
+                        </p>
+                        <div class="hero-slide-actions">
+                            <a href="gallery.html" class="btn-champagne">
+                                <span>View Gallery</span>
+                                <i data-lucide="arrow-right" width="16" height="16"></i>
+                            </a>
+                            <button class="btn-glass-outline open-query-btn" data-service="Steel Railing & Grill">
+                                <i data-lucide="message-square-plus" width="16" height="16"></i>
+                                <span>Send Query</span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Slide 3: ACP Almira & Kitchen Cabinet -->
+            <div class="hero-slide">
+                <img
+                    src="https://images.unsplash.com/photo-1556911220-bff31c812dba?auto=format&fit=crop&w=1600&q=85"
+                    onerror="this.src='https://placehold.co/1600x900/141414/B89B72?text=ACP+Almira+%26+Kitchen+Cabinate'"
+                    alt="ACP Modular Kitchen Cabinets and Wardrobe Almira"
+                    class="hero-slide-img"
+                >
+                <div class="hero-gradient-overlay"></div>
+                <div class="container">
+                    <div class="hero-slide-content">
+                        <span class="hero-pill">
+                            <i data-lucide="sparkles" width="14" height="14"></i>
+                            <span>Service Highlight 03</span>
+                        </span>
+                        <h2 class="hero-slide-heading">ACP Almira &amp; Modular Kitchen Cabinets</h2>
+                        <p class="hero-slide-desc">
+                            Termite-proof, waterproof, and heat-resistant ACP wardrobes and kitchen cabinetry crafted with precision hardware and rich designer finishes.
+                        </p>
+                        <div class="hero-slide-actions">
+                            <a href="gallery.html" class="btn-champagne">
+                                <span>View Gallery</span>
+                                <i data-lucide="arrow-right" width="16" height="16"></i>
+                            </a>
+                            <button class="btn-glass-outline open-query-btn" data-service="ACP Kitchen Cabinate">
+                                <i data-lucide="message-square-plus" width="16" height="16"></i>
+                                <span>Send Query</span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Slide 4: Tuffan Glass, False Ceiling & Wall Panel -->
+            <div class="hero-slide">
+                <img
+                    src="https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=1600&q=85"
+                    onerror="this.src='https://placehold.co/1600x900/141414/B89B72?text=Tuffan+Glass+%2C+False+Celling+%26+Wall+Pannel'"
+                    alt="Toughened Glass Partitions, False Ceiling and Wall Panels"
+                    class="hero-slide-img"
+                >
+                <div class="hero-gradient-overlay"></div>
+                <div class="container">
+                    <div class="hero-slide-content">
+                        <span class="hero-pill">
+                            <i data-lucide="layout-grid" width="14" height="14"></i>
+                            <span>Service Highlight 04</span>
+                        </span>
+                        <h2 class="hero-slide-heading">Toughened Glass, False Ceiling &amp; Wall Panels</h2>
+                        <p class="hero-slide-desc">
+                            Complete interior transformation with frameless glass partitions, sleek false ceilings, and fluted or CNC wall panels tailored to your space.
+                        </p>
+                        <div class="hero-slide-actions">
+                            <a href="gallery.html" class="btn-champagne">
+                                <span>View Gallery</span>
+                                <i data-lucide="arrow-right" width="16" height="16"></i>
+                            </a>
+                            <button class="btn-glass-outline open-query-btn" data-service="Tuffan Glass Door & Partation">
+                                <i data-lucide="message-square-plus" width="16" height="16"></i>
+                                <span>Send Query</span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+
+        <!-- Carousel Bottom Controls -->
+        <div class="hero-carousel-controls">
+            <div class="container hero-controls-row">
+                <div class="hero-dots" id="hero-dots" role="tablist" aria-label="Slide navigation">
+                    <button class="hero-dot active" data-index="0" aria-label="Slide 1"></button>
+                    <button class="hero-dot" data-index="1" aria-label="Slide 2"></button>
+                    <button class="hero-dot" data-index="2" aria-label="Slide 3"></button>
+                    <button class="hero-dot" data-index="3" aria-label="Slide 4"></button>
+                </div>
+                <div class="hero-arrows">
+                    <button class="hero-arrow-btn" id="hero-prev" aria-label="Previous slide">
+                        <i data-lucide="chevron-left" width="20" height="20"></i>
+                    </button>
+                    <button class="hero-arrow-btn" id="hero-next" aria-label="Next slide">
+                        <i data-lucide="chevron-right" width="20" height="20"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== 3. DETAILED SERVICES SECTION (7 CORE SERVICES) ==================== -->
+    <section id="all-services" class="section-space">
+        <div class="container">
+            <div class="section-intro reveal-item">
+                <span class="eyebrow-tag">Complete Fabrication &amp; Interior Solutions</span>
+                <h2 class="section-heading">Our Services</h2>
+                <p class="section-lead">
+                    Discover our seven specialized offerings at NKT Aluminium Soluation—built with durable materials, clean joinery, and tailored finishes for homes, offices, and commercial spaces.
+                </p>
+            </div>
+
+            <div class="seven-services-grid">
+
+                <!-- 1. Aluminium Door & Windows -->
+                <article class="service-detail-card reveal-item">
+                    <div class="service-card-media">
+                        <span class="service-index-badge">Service 01</span>
+                        <img
+                            src="https://images.unsplash.com/photo-1600585154526-990dced4db0d?auto=format&fit=crop&w=900&q=80"
+                            onerror="this.src='https://placehold.co/800x500/1E1E1E/B89B72?text=Aluminium+Door+%26+Windows'"
+                            alt="Aluminium Door and Windows"
+                        >
+                    </div>
+                    <div class="service-card-body">
+                        <h3 class="service-card-title">Aluminium Door &amp; Windows</h3>
+                        <p class="service-card-desc">
+                            Smooth-gliding sliding windows, casement systems, and weather-sealed aluminium doors designed for quiet operation and long service life.
+                        </p>
+                        <ul class="service-specs-list">
+                            <li>2-Track &amp; 3-Track Domal Sliding Windows</li>
+                            <li>Slimline Balcony &amp; Patio Doors</li>
+                            <li>Integrated SS Mesh &amp; Weather Woolpile</li>
+                        </ul>
+                        <div class="service-card-actions">
+                            <a href="gallery.html" class="card-btn-gallery">
+                                <i data-lucide="image" width="14" height="14"></i>
+                                <span>Explore Gallery</span>
+                            </a>
+                            <button class="card-btn-quote open-query-btn" data-service="Aluminium Door & Windows">
+                                <i data-lucide="send" width="14" height="14"></i>
+                                <span>Request Quote</span>
+                            </button>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- 2. Steel Railing & Grill -->
+                <article class="service-detail-card reveal-item" style="transition-delay: 0.08s;">
+                    <div class="service-card-media">
+                        <span class="service-index-badge">Service 02</span>
+                        <img
+                            src="https://images.unsplash.com/photo-1600566753190-17f0baa2a6c3?auto=format&fit=crop&w=900&q=80"
+                            onerror="this.src='https://placehold.co/800x500/1E1E1E/B89B72?text=Steel+Railing+%26+Grill'"
+                            alt="Steel Railing and Grill"
+                        >
+                    </div>
+                    <div class="service-card-body">
+                        <h3 class="service-card-title">Steel Railing &amp; Grill</h3>
+                        <p class="service-card-desc">
+                            Sturdy stainless steel staircase and balcony railings paired with architectural window grills that balance security with open views.
+                        </p>
+                        <ul class="service-specs-list">
+                            <li>SS 304 Staircase &amp; Balcony Balustrades</li>
+                            <li>Modern Linear &amp; Geometric Window Grills</li>
+                            <li>Rust-Resistant Mirror &amp; Satin Finishes</li>
+                        </ul>
+                        <div class="service-card-actions">
+                            <a href="gallery.html" class="card-btn-gallery">
+                                <i data-lucide="image" width="14" height="14"></i>
+                                <span>Explore Gallery</span>
+                            </a>
+                            <button class="card-btn-quote open-query-btn" data-service="Steel Railing & Grill">
+                                <i data-lucide="send" width="14" height="14"></i>
+                                <span>Request Quote</span>
+                            </button>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- 3. ACP Almira -->
+                <article class="service-detail-card reveal-item" style="transition-delay: 0.16s;">
+                    <div class="service-card-media">
+                        <span class="service-index-badge">Service 03</span>
+                        <img
+                            src="https://images.unsplash.com/photo-1558997519-83ea9252edf8?auto=format&fit=crop&w=900&q=80"
+                            onerror="this.src='https://placehold.co/800x500/1E1E1E/B89B72?text=ACP+Almira'"
+                            alt="ACP Almira Wardrobe"
+                        >
+                    </div>
+                    <div class="service-card-body">
+                        <h3 class="service-card-title">ACP Almira</h3>
+                        <p class="service-card-desc">
+                            Custom-fabricated ACP wardrobes and storage almiras offering termite immunity, moisture protection, and woodgrain or matte finishes.
+                        </p>
+                        <ul class="service-specs-list">
+                            <li>Hinged &amp; Sliding ACP Wardrobe Shutters</li>
+                            <li>Termite-Proof &amp; Moisture-Resistant Build</li>
+                            <li>Tailored Shelves, Lofts &amp; Hardware</li>
+                        </ul>
+                        <div class="service-card-actions">
+                            <a href="gallery.html" class="card-btn-gallery">
+                                <i data-lucide="image" width="14" height="14"></i>
+                                <span>Explore Gallery</span>
+                            </a>
+                            <button class="card-btn-quote open-query-btn" data-service="ACP Almira">
+                                <i data-lucide="send" width="14" height="14"></i>
+                                <span>Request Quote</span>
+                            </button>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- 4. ACP Kitchen Cabinate -->
+                <article class="service-detail-card reveal-item" style="transition-delay: 0.24s;">
+                    <div class="service-card-media">
+                        <span class="service-index-badge">Service 04</span>
+                        <img
+                            src="https://images.unsplash.com/photo-1556911220-bff31c812dba?auto=format&fit=crop&w=900&q=80"
+                            onerror="this.src='https://placehold.co/800x500/1E1E1E/B89B72?text=ACP+Kitchen+Cabinate'"
+                            alt="ACP Kitchen Cabinet"
+                        >
+                    </div>
+                    <div class="service-card-body">
+                        <h3 class="service-card-title">ACP Kitchen Cabinate</h3>
+                        <p class="service-card-desc">
+                            Hygienic, spill-proof modular kitchen cabinets made with ACP panels and aluminium profiles—ideal for daily cooking environments.
+                        </p>
+                        <ul class="service-specs-list">
+                            <li>Waterproof Under-Sink &amp; Base Units</li>
+                            <li>Overhead Pantry &amp; Crockery Cabinets</li>
+                            <li>Easy-to-Clean Gloss, Matte &amp; Wood Tones</li>
+                        </ul>
+                        <div class="service-card-actions">
+                            <a href="gallery.html" class="card-btn-gallery">
+                                <i data-lucide="image" width="14" height="14"></i>
+                                <span>Explore Gallery</span>
+                            </a>
+                            <button class="card-btn-quote open-query-btn" data-service="ACP Kitchen Cabinate">
+                                <i data-lucide="send" width="14" height="14"></i>
+                                <span>Request Quote</span>
+                            </button>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- 5. Tuffan Glass Door & Partation -->
+                <article class="service-detail-card reveal-item" style="transition-delay: 0.32s;">
+                    <div class="service-card-media">
+                        <span class="service-index-badge">Service 05</span>
+                        <img
+                            src="https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=900&q=80"
+                            onerror="this.src='https://placehold.co/800x500/1E1E1E/B89B72?text=Tuffan+Glass+Door+%26+Partation'"
+                            alt="Toughened Glass Door and Partition"
+                        >
+                    </div>
+                    <div class="service-card-body">
+                        <h3 class="service-card-title">Tuffan Glass Door &amp; Partation</h3>
+                        <p class="service-card-desc">
+                            High-strength toughened glass doors and room or office partitions that brighten interiors while maintaining clear zoning and safety.
+                        </p>
+                        <ul class="service-specs-list">
+                            <li>10mm / 12mm Toughened Safety Glass</li>
+                            <li>Office Cabins, Showrooms &amp; Room Dividers</li>
+                            <li>Floor Springs, Patch Fittings &amp; Frosted Bands</li>
+                        </ul>
+                        <div class="service-card-actions">
+                            <a href="gallery.html" class="card-btn-gallery">
+                                <i data-lucide="image" width="14" height="14"></i>
+                                <span>Explore Gallery</span>
+                            </a>
+                            <button class="card-btn-quote open-query-btn" data-service="Tuffan Glass Door & Partation">
+                                <i data-lucide="send" width="14" height="14"></i>
+                                <span>Request Quote</span>
+                            </button>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- 6. False Celling -->
+                <article class="service-detail-card reveal-item" style="transition-delay: 0.4s;">
+                    <div class="service-card-media">
+                        <span class="service-index-badge">Service 06</span>
+                        <img
+                            src="https://images.unsplash.com/photo-1600607688969-a5bfcd646154?auto=format&fit=crop&w=900&q=80"
+                            onerror="this.src='https://placehold.co/800x500/1E1E1E/B89B72?text=False+Celling'"
+                            alt="False Ceiling Interior Design"
+                        >
+                    </div>
+                    <div class="service-card-body">
+                        <h3 class="service-card-title">False Celling</h3>
+                        <p class="service-card-desc">
+                            Refined ceiling designs engineered to conceal wiring, integrate cove and spot lighting, and add architectural depth to living and work spaces.
+                        </p>
+                        <ul class="service-specs-list">
+                            <li>Gypsum, Grid &amp; Metal Baffle Ceilings</li>
+                            <li>Cove Lighting &amp; Recessed Fixture Layouts</li>
+                            <li>Neat Concealment for Ducting &amp; Cabling</li>
+                        </ul>
+                        <div class="service-card-actions">
+                            <a href="gallery.html" class="card-btn-gallery">
+                                <i data-lucide="image" width="14" height="14"></i>
+                                <span>Explore Gallery</span>
+                            </a>
+                            <button class="card-btn-quote open-query-btn" data-service="False Celling">
+                                <i data-lucide="send" width="14" height="14"></i>
+                                <span>Request Quote</span>
+                            </button>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- 7. Wall Pannel -->
+                <article class="service-detail-card reveal-item" style="transition-delay: 0.48s;">
+                    <div class="service-card-media">
+                        <span class="service-index-badge">Service 07</span>
+                        <img
+                            src="https://images.unsplash.com/photo-1618221195710-dd6b41faaea6?auto=format&fit=crop&w=900&q=80"
+                            onerror="this.src='https://placehold.co/800x500/1E1E1E/B89B72?text=Wall+Pannel'"
+                            alt="Decorative and Architectural Wall Panels"
+                        >
+                    </div>
+                    <div class="service-card-body">
+                        <h3 class="service-card-title">Wall Pannel</h3>
+                        <p class="service-card-desc">
+                            Textured fluted, ACP, and CNC-inspired wall panels that elevate TV backdrops, feature walls, corridors, and commercial elevations.
+                        </p>
+                        <ul class="service-specs-list">
+                            <li>3D Fluted &amp; Louvered Accent Walls</li>
+                            <li>Interior Backdrop &amp; Exterior Cladding</li>
+                            <li>Low-Maintenance Wipe-Clean Surfaces</li>
+                        </ul>
+                        <div class="service-card-actions">
+                            <a href="gallery.html" class="card-btn-gallery">
+                                <i data-lucide="image" width="14" height="14"></i>
+                                <span>Explore Gallery</span>
+                            </a>
+                            <button class="card-btn-quote open-query-btn" data-service="Wall Pannel">
+                                <i data-lucide="send" width="14" height="14"></i>
+                                <span>Request Quote</span>
+                            </button>
+                        </div>
+                    </div>
+                </article>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== 4. QUICK QUERY STRIP ==================== -->
+    <section class="quick-query-banner">
+        <div class="container">
+            <div class="query-banner-box reveal-item">
+                <div>
+                    <span class="eyebrow-tag" style="margin-bottom: 0.4rem;">Custom Site Measurements &amp; Estimates</span>
+                    <h3>Planning a New Installation or Renovation?</h3>
+                    <p>
+                        Send a service query to NKT Aluminium Soluation for accurate measurements, material guidance, and transparent pricing.
+                    </p>
+                </div>
+                <div style="display: flex; flex-wrap: wrap; gap: 0.85rem;">
+                    <button class="btn-champagne open-query-btn" data-service="General Service Inquiry">
+                        <i data-lucide="message-square" width="16" height="16"></i>
+                        <span>Send Service Query</span>
+                    </button>
+                    <a href="gallery.html" class="btn-glass-outline">
+                        <span>Browse Gallery</span>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== QUICK QUERY MODAL ==================== -->
+    <div class="query-modal" id="query-modal" role="dialog" aria-modal="true" aria-labelledby="query-modal-title">
+        <div class="query-modal-card">
+            <button class="modal-close-btn" id="close-query-modal" aria-label="Close query form">
+                <i data-lucide="x" width="18" height="18"></i>
+            </button>
+            <span class="eyebrow-tag" style="margin-bottom: 0.3rem;">NKT Aluminium Soluation</span>
+            <h3 id="query-modal-title" style="font-family: var(--font-serif); font-size: 1.9rem; margin-bottom: 0.4rem;">Send a Service Query</h3>
+            <p style="font-size: 0.86rem; color: var(--slate-text); margin-bottom: 1.35rem;">
+                Share your requirement and our team will reach out regarding your project.
+            </p>
+
+            <form id="service-query-form">
+                <div class="form-field">
+                    <label for="q-service">Selected Service</label>
+                    <select id="q-service" class="form-input">
+                        <option value="Aluminium Door & Windows">1. Aluminium Door &amp; Windows</option>
+                        <option value="Steel Railing & Grill">2. Steel Railing &amp; Grill</option>
+                        <option value="ACP Almira">3. ACP Almira</option>
+                        <option value="ACP Kitchen Cabinate">4. ACP Kitchen Cabinate</option>
+                        <option value="Tuffan Glass Door & Partation">5. Tuffan Glass Door &amp; Partation</option>
+                        <option value="False Celling">6. False Celling</option>
+                        <option value="Wall Pannel">7. Wall Pannel</option>
+                        <option value="General Service Inquiry">General Service Inquiry</option>
+                    </select>
+                </div>
+
+                <div class="form-field">
+                    <label for="q-name">Your Name *</label>
+                    <input type="text" id="q-name" class="form-input" placeholder="Enter your full name" required>
+                </div>
+
+                <div class="form-field">
+                    <label for="q-phone">Phone Number *</label>
+                    <input type="tel" id="q-phone" class="form-input" placeholder="+91 98XXX XXXXX" required>
+                </div>
+
+                <div class="form-field">
+                    <label for="q-notes">Dimensions or Project Notes</label>
+                    <textarea id="q-notes" rows="3" class="form-input" placeholder="Approximate sizes, finish preference, or location details..."></textarea>
+                </div>
+
+                <button type="submit" class="modal-submit-btn">
+                    <span>Submit Query</span>
+                    <i data-lucide="send" width="15" height="15"></i>
+                </button>
+
+                <div class="modal-success-msg" id="query-success-msg">
+                    <i data-lucide="check-circle-2" width="18" height="18"></i>
+                    <span>Your query has been submitted. We will contact you shortly.</span>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- ==================== 5. FOOTER WITH COPYRIGHT & LOCATION ==================== -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-brand">
+                    <a href="../index.html" class="brand-logo">
+                        <div class="brand-icon">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <rect x="3" y="3" width="18" height="18" rx="2"/>
+                                <line x1="12" y1="3" x2="12" y2="21"/>
+                                <line x1="3" y1="12" x2="21" y2="12"/>
+                            </svg>
+                        </div>
+                        <div class="brand-text-wrap">
+                            <span class="brand-title">NKT Aluminium Soluation</span>
+                            <span class="brand-subtitle">Architectural Metal &amp; Glass</span>
+                        </div>
+                    </a>
+                    <p>
+                        Specialists in aluminium doors &amp; windows, steel railings &amp; grills, ACP almiras &amp; kitchen cabinets, toughened glass partitions, false ceilings, and wall panels.
+                    </p>
+                </div>
+
+                <div>
+                    <h4 class="footer-heading">Quick Navigation</h4>
+                    <ul class="footer-links">
+                        <li><a href="../index.html">Home</a></li>
+                        <li><a href="gallery.html">Gallery</a></li>
+                        <li><a href="our_service.html">Our Services</a></li>
+                        <li><a href="/assets/contact.html">Contact Us</a></li>
+                    </ul>
+                </div>
+
+                <div>
+                    <h4 class="footer-heading">Our Location</h4>
+                    <div class="footer-location">
+                        <i data-lucide="map-pin" width="20" height="20"></i>
+                        <div>
+                            <strong style="display: block; font-size: 0.85rem; color: var(--champagne-light); margin-bottom: 2px;">Workshop Address</strong>
+                            <span>332713 , Neem ka thana , Sikar , Rajasthan</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="footer-bottom">
+                <p>&copy; 2026 NKT Aluminium Soluation. All Rights Reserved.</p>
+                <p>Aluminium &bull; Steel &bull; ACP Cabinetry &bull; Toughened Glass &bull; False Ceiling &amp; Wall Panels</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- ==================== JAVASCRIPT ==================== -->
+    <script>
+        lucide.createIcons();
+
+        // 1. Sticky Navbar Scroll State
+        const navbar = document.getElementById('navbar');
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 30) {
+                navbar.classList.add('scrolled');
+            } else {
+                navbar.classList.remove('scrolled');
+            }
+        });
+
+        // 2. Mobile Menu Toggle
+        const mobileToggle = document.getElementById('mobile-toggle');
+        const mobileDrawer = document.getElementById('mobile-drawer');
+        mobileToggle.addEventListener('click', () => {
+            const isOpen = mobileDrawer.classList.toggle('open');
+            mobileToggle.setAttribute('aria-expanded', isOpen);
+        });
+
+        // 3. Services Carousel Slider
+        const heroSlides = document.querySelectorAll('.hero-slide');
+        const heroDots = document.querySelectorAll('.hero-dot');
+        const heroPrev = document.getElementById('hero-prev');
+        const heroNext = document.getElementById('hero-next');
+        let activeSlideIdx = 0;
+        let carouselTimer;
+
+        function showHeroSlide(index) {
+            heroSlides[activeSlideIdx].classList.remove('active');
+            heroDots[activeSlideIdx].classList.remove('active');
+
+            activeSlideIdx = (index + heroSlides.length) % heroSlides.length;
+
+            heroSlides[activeSlideIdx].classList.add('active');
+            heroDots[activeSlideIdx].classList.add('active');
+        }
+
+        function startCarouselTimer() {
+            carouselTimer = setInterval(() => {
+                showHeroSlide(activeSlideIdx + 1);
+            }, 5600);
+        }
+
+        function resetCarouselTimer() {
+            clearInterval(carouselTimer);
+            startCarouselTimer();
+        }
+
+        heroNext.addEventListener('click', () => {
+            showHeroSlide(activeSlideIdx + 1);
+            resetCarouselTimer();
+        });
+
+        heroPrev.addEventListener('click', () => {
+            showHeroSlide(activeSlideIdx - 1);
+            resetCarouselTimer();
+        });
+
+        heroDots.forEach(dot => {
+            dot.addEventListener('click', () => {
+                showHeroSlide(parseInt(dot.dataset.index, 10));
+                resetCarouselTimer();
+            });
+        });
+
+        // Keyboard arrow navigation for carousel
+        document.addEventListener('keydown', (e) => {
+            if (queryModal.classList.contains('open')) {
+                if (e.key === 'Escape') closeQueryModal();
+                return;
+            }
+            if (e.key === 'ArrowRight') {
+                showHeroSlide(activeSlideIdx + 1);
+                resetCarouselTimer();
+            } else if (e.key === 'ArrowLeft') {
+                showHeroSlide(activeSlideIdx - 1);
+                resetCarouselTimer();
+            }
+        });
+
+        // Touch swipe support on carousel
+        let touchStartX = 0;
+        const carouselEl = document.getElementById('services-carousel');
+        carouselEl.addEventListener('touchstart', (e) => {
+            touchStartX = e.changedTouches[0].screenX;
+        }, { passive: true });
+
+        carouselEl.addEventListener('touchend', (e) => {
+            const touchEndX = e.changedTouches[0].screenX;
+            if (touchStartX - touchEndX > 50) {
+                showHeroSlide(activeSlideIdx + 1);
+                resetCarouselTimer();
+            } else if (touchEndX - touchStartX > 50) {
+                showHeroSlide(activeSlideIdx - 1);
+                resetCarouselTimer();
+            }
+        }, { passive: true });
+
+        startCarouselTimer();
+
+        // 4. Scroll Reveal Observer
+        const revealItems = document.querySelectorAll('.reveal-item');
+        const revealObs = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('is-visible');
+                    revealObs.unobserve(entry.target);
+                }
+            });
+        }, { threshold: 0.12 });
+
+        revealItems.forEach(item => revealObs.observe(item));
+
+        // 5. Query Modal Controls
+        const queryModal = document.getElementById('query-modal');
+        const closeQueryBtn = document.getElementById('close-query-modal');
+        const serviceSelectInput = document.getElementById('q-service');
+        const serviceQueryForm = document.getElementById('service-query-form');
+        const querySuccessMsg = document.getElementById('query-success-msg');
+
+        function openQueryModal(selectedService) {
+            if (selectedService) {
+                const matchingOption = Array.from(serviceSelectInput.options).find(
+                    opt => opt.value === selectedService
+                );
+                if (matchingOption) {
+                    serviceSelectInput.value = selectedService;
+                }
+            }
+            querySuccessMsg.style.display = 'none';
+            queryModal.classList.add('open');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeQueryModal() {
+            queryModal.classList.remove('open');
+            document.body.style.overflow = '';
+        }
+
+        document.querySelectorAll('.open-query-btn').forEach(btn => {
+            btn.addEventListener('click', () => {
+                openQueryModal(btn.dataset.service);
+            });
+        });
+
+        closeQueryBtn.addEventListener('click', closeQueryModal);
+        queryModal.addEventListener('click', (e) => {
+            if (e.target === queryModal) closeQueryModal();
+        });
+
+        serviceQueryForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+            querySuccessMsg.style.display = 'flex';
+            serviceQueryForm.reset();
+            setTimeout(() => {
+                querySuccessMsg.style.display = 'none';
+                closeQueryModal();
+            }, 2200);
+        });
+    </script>
+</body>
+</html>
